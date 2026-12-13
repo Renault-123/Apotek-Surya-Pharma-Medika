@@ -16,7 +16,6 @@ Route::get('/lupa-pin', $soon)->name('password.request');
 Route::get('/masuk-google', $soon)->name('google.soon');
 
 // SEMENTARA: dihapus Anggota 2 saat membuat route home miliknya (lihat F2.2)
-Route::get('/', fn () => redirect()->route('welcome'))->name('home');
 
 Route::middleware('guest')->group(function () {
     Route::get('/masuk', [AuthController::class, 'showLogin'])->name('login');
