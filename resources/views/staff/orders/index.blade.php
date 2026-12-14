@@ -27,5 +27,5 @@
 @empty
     <div class='card muted'>Tidak ada pesanan.</div>
 @endforelse
-{{ $orders->links('pagination::simple-default') }}
+{{ $orders->links('pagination::simple-bootstrap-3') }}
 @endsection
