@@ -4,7 +4,6 @@
 @php $isOwner = auth()->user()->role === 'owner'; @endphp
 <div class='row sp' style='margin-bottom:16px'>
     <div>
-        <h1 style='margin:0'>Data Obat & Kategori</h1>
         <span class='muted'>Kelola master obat, golongan regulasi BPOM, dan batas stok minimum</span>
     </div>
     @if ($isOwner)

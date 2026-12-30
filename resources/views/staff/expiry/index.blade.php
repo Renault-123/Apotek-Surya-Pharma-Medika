@@ -3,7 +3,6 @@
 @section('content')
 <div class='row sp' style='margin-bottom:16px'>
     <div>
-        <h1 style='margin:0'>Monitoring Kedaluwarsa & Batch</h1>
         <span class='muted'>Pantau masa simpan batch obat, terima stok batch baru, dan karantina batch kedaluwarsa</span>
     </div>
 </div>
@@ -98,7 +97,7 @@
                         <td>
                             <form method='POST' action='{{ route('expiry.quarantine', $b) }}' onsubmit="return confirm('Pindahkan batch {{ $b->batch_number }} ke karantina? Stok tidak akan bisa dijual lagi.')">
                                 @csrf @method('PATCH')
-                                <button class='btn {{ $days <= 0 ? 'btn-d' : 'btn-w' }}'>Karantina</button>
+                                <button class='btn' style="{{ $days <= 0 ? 'background:#dc2626; border-color:#dc2626; color:#fff;' : ($days <= 90 ? 'background:#facc15; border-color:#facc15; color:#422006;' : 'background:#16a34a; border-color:#16a34a; color:#fff;') }}">Karantina</button>
                             </form>
                         </td>
                     @endif

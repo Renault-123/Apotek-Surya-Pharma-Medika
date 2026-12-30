@@ -20,21 +20,21 @@ class ExpiryController extends Controller
         $base = Batch::with('medicine.category');
 
         $counts = [
-            'aktif' => (clone $base)->where('is_quarantined', false)->where('qty', '>', 0)->count(),
-            'segera' => (clone $base)->where('is_quarantined', false)->where('qty', '>', 0)
-                ->whereDate('expiry_date', '<=', now()->addDays(90))->count(),
-            'karantina' => (clone $base)->where('is_quarantined', true)->count(),
+        'aktif' => (clone $base)->where('status', 'tersedia')->where('qty', '>', 0)->count(),
+        'segera' => (clone $base)->where('status', 'tersedia')->where('qty', '>', 0)
+            ->whereDate('expiry_date', '<=', now()->addDays(90))->count(),
+        'karantina' => (clone $base)->where('status', 'karantina')->count(),
         ];
-
+        
         $q = Batch::with('medicine.category');
         if ($tab === 'karantina') {
-            $q->where('is_quarantined', true)->orderByDesc('updated_at');
+            $q->where('status', 'karantina')->orderByDesc('updated_at');
         } elseif ($tab === 'segera') {
-            $q->where('is_quarantined', false)->where('qty', '>', 0)
+            $q->where('status', 'tersedia')->where('qty', '>', 0)
                 ->whereDate('expiry_date', '<=', now()->addDays(90))
                 ->orderBy('expiry_date');
         } else {
-            $q->where('is_quarantined', false)->where('qty', '>', 0)
+            $q->where('status', 'tersedia')->where('qty', '>', 0)
                 ->orderBy('expiry_date');
         }
 
