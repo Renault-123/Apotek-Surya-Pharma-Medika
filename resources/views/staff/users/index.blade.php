@@ -25,6 +25,6 @@
             <tr><td colspan='5' class='muted'>Belum ada data.</td></tr>
         @endforelse
     </table>
-    {{ $users->links('pagination::simple-default') }}
+    {{ $users->links('pagination::simple-bootstrap-3') }}
 </div>
 @endsection

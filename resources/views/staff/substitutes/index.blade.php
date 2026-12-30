@@ -3,7 +3,6 @@
 @section('content')
 <div class='row sp' style='margin-bottom:16px;flex-wrap:wrap;gap:10px'>
     <div>
-        <h1 style='margin:0'>Rekomendasi Obat Pengganti</h1>
         <span class='muted'>Daftar obat aktif yang stoknya kosong beserta alternatif zat aktif sama yang tersedia</span>
     </div>
     <form method='GET' class='row'>
